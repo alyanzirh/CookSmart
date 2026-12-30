@@ -124,8 +124,7 @@ public class DetailRecipe extends AppCompatActivity {
         }
 
         if (user != null) {
-            String userEmail = user.getEmail();
-            if ("nutritionist@cooksmart.com".equals(userEmail)) {
+            if (LoginActivity.ADMIN_UID.equals(user.getUid())) {
                 // Show the buttons for the nutritionist
                 deleteButton.setVisibility(View.VISIBLE);
                 editButton.setVisibility(View.VISIBLE);

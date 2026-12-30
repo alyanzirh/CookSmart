@@ -43,8 +43,7 @@ public class ListRecipe extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         if (user != null) {
-            String userEmail = user.getEmail();
-            if ("nutritionist@cooksmart.com".equals(userEmail)) {
+            if (LoginActivity.ADMIN_UID.equals(user.getUid())) {
                 // Set content view for nutritionist
                 setContentView(R.layout.list_recipe);
 
