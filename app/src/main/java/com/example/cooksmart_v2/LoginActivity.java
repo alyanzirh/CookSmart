@@ -62,8 +62,7 @@ public class LoginActivity extends AppCompatActivity {
                                 public void onComplete(@NonNull Task<AuthResult> task) {
                                     if (task.isSuccessful()) {
                                         // Sign in success
-                                        if (email.equals("nutritionist@cooksmart.com") && paswd.equals("nutritionist@cooksmart")) {
-                                        // if (email.equals("mamak@gmail.com") && paswd.equals("alimamak123")) {
+                                        if (email.equals("nutritionist@cooksmart.com")) {
                                             Log.d("Admin Executed", "TRUE");
                                             Intent I = new Intent(LoginActivity.this, AdminActivity.class);
                                             startActivity(I);
@@ -191,12 +190,6 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    private boolean isAdmin(String email, String password) {
-        // Replace this with your admin email and password check logic
-        boolean isAdmin = email.equals("hello@cooksmart.com") && password.equals("admin@cooksmart");
-        Log.d("LoginActivity", "Is Admin: " + isAdmin);
-        return isAdmin;
-    }
 
     /* @Override
     protected void onStart() {
