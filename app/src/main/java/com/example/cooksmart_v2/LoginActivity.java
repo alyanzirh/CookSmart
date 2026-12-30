@@ -25,6 +25,8 @@ import com.google.firebase.database.ValueEventListener;
 
 public class LoginActivity extends AppCompatActivity {
 
+    public static final String ADMIN_UID = "nVxV5jK9yCc2j23SN3UAp6yb9dt1";
+
     DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReferenceFromUrl("https://cooksmart-testv2-default-rtdb.firebaseio.com/");
 
     public EditText loginEmail, loginPassword;
@@ -62,7 +64,7 @@ public class LoginActivity extends AppCompatActivity {
                                 public void onComplete(@NonNull Task<AuthResult> task) {
                                     if (task.isSuccessful()) {
                                         // Sign in success
-                                        if (email.equals("nutritionist@cooksmart.com")) {
+                                        if (ADMIN_UID.equals(firebaseAuth.getCurrentUser().getUid())) {
                                             Log.d("Admin Executed", "TRUE");
                                             Intent I = new Intent(LoginActivity.this, AdminActivity.class);
                                             startActivity(I);
